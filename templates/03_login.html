@@ -1,0 +1,68 @@
+<!-- 03_login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TutorFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/02_style.css">
+</head>
+<body style="background: linear-gradient(135deg, #007BFF, #5C9EFF);">
+    <div class="login-container">
+        <h2 class="title">Login/Register</h2>
+        <p class="subtitle">Access your account to explore courses and manage your classes.</p>
+        
+        <form onsubmit="return handleLogin(event)">
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <span class="toggle-password" onclick="togglePass()">👁️</span>
+            </div>
+            
+            <button type="submit" class="login-btn">Login</button>
+            <p id="loginError" class="login-error"></p>
+            <div class="extra-links">
+                <a href="#">Forgot Password?</a>
+                <a href="07_register.html">Create New Account</a>
+            </div>
+        </form>
+
+        <div class="demo-accounts">
+            <h3>Demo credentials</h3>
+            <ul>
+                <li><strong>Student:</strong> student@example.com / student123</li>
+                <li><strong>Centre:</strong> centre@example.com / centre123</li>
+                <li><strong>Admin:</strong> admin@example.com / admin123</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const stored = localStorage.getItem('tutorfindUser');
+            if (!stored) return;
+            try {
+                const user = JSON.parse(stored);
+                const notice = document.createElement('p');
+                notice.className = 'login-status';
+                notice.textContent = 'Already logged in as ' + (user.name || 'your account') + '. Redirecting back to home...';
+                const container = document.querySelector('.login-container');
+                if (container) container.insertBefore(notice, container.querySelector('.demo-accounts'));
+                setTimeout(function() {
+                    window.location.href = '01_index.html';
+                }, 1200);
+            } catch (error) {
+                console.warn('Unable to parse login state.', error);
+            }
+        });
+    </script>
+    <script src="../static/08_script.js"></script>
+</body>
+</html>

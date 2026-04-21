@@ -1,0 +1,50 @@
+﻿<!-- 05_centre_dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre Dashboard | TutorFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/02_style.css">
+</head>
+<body>
+    <button class="logout-btn" onclick="window.location.href='03_login.html'">Logout</button>
+    <div class="container">
+        <h1 class="dashboard-header">Centre Dashboard</h1>
+        <p class="subtitle">Manage your centre, attendance and student contacts.</p>
+
+        <div class="information">
+            <div class="inf1">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <h3 class="text1">Active Students</h3>
+                <p class="textinf1">42 students</p>
+            </div>
+            <div class="inf2">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h3 class="text2">Today’s Classes</h3>
+                <p class="textinf2">5 classes</p>
+            </div>
+            <div class="inf3">
+                <i class="fa-solid fa-upload"></i>
+                <h3 class="text3">Published Status</h3>
+                <p class="textinf3">Published on Home</p>
+            </div>
+        </div>
+
+        <h2>Attendance Snapshot</h2>
+        <table class="attendance-table">
+            <thead>
+                <tr><th>Student</th><th>Class</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Ashwin Sharma</td><td>Vedic 10th</td><td>Present</td></tr>
+                <tr><td>Meena Patel</td><td>Vedic 9th</td><td>Present</td></tr>
+                <tr><td>Ravi Kumar</td><td>Vedic 8th</td><td>Absent</td></tr>
+                <tr><td>Kavya Sen</td><td>Vedic 12th</td><td>Present</td></tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Schedule | TutorFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/02_style.css">
+    <link rel="stylesheet" href="../static/animations.css">
+    <style>
+        .schedule-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .schedule-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideInDown 0.6s ease-out;
+        }
+        .schedule-header h1 {
+            font-size: 2.5rem;
+            color: #ac4ed5;
+            margin-bottom: 10px;
+        }
+        .calendar-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .calendar-card {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            animation: slideInUp 0.6s ease-out;
+        }
+        .calendar-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+        .calendar-nav button {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .calendar-nav button:hover {
+            background: #ac4ed5;
+            color: white;
+            border-color: #ac4ed5;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .day-header {
+            padding: 12px;
+            text-align: center;
+            font-weight: 700;
+            color: #666;
+            font-size: 12px;
+        }
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #f5f5f5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+        }
+        .calendar-day:hover {
+            background: linear-gradient(135deg, #ac4ed5, #6c63ff);
+            color: white;
+            transform: scale(1.1);
+        }
+        .calendar-day.other-month {
+            color: #ccc;
+        }
+        .calendar-day.active {
+            background: linear-gradient(135deg, #ac4ed5, #6c63ff);
+            color: white;
+            box-shadow: 0 8px 15px rgba(172, 78, 213, 0.3);
+        }
+        .calendar-day.has-class::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 6px;
+            height: 6px;
+            background: #ac4ed5;
+            border-radius: 50%;
+        }
+        .schedule-list {
+            background: white;
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            animation: slideInUp 0.8s ease-out;
+        }
+        .schedule-list-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+        .schedule-item {
+            padding: 20px;
+            border-left: 4px solid #ac4ed5;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.6s ease-out;
+        }
+        .schedule-item:hover {
+            background: #f0f4ff;
+            transform: translateX(8px);
+            box-shadow: 0 8px 20px rgba(172, 78, 213, 0.1);
+        }
+        .schedule-time {
+            font-weight: 700;
+            color: #ac4ed5;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .schedule-class {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .schedule-details {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: #666;
+        }
+        .schedule-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .schedule-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #ac4ed5, #6c63ff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        .schedule-btn:hover {
+            animation: buttonGlow 1.5s ease-in-out;
+        }
+        .no-classes {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #ac4ed5;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .back-btn:hover {
+            animation: buttonGlow 1.5s ease-in-out;
+        }
+        @media (max-width: 768px) {
+            .calendar-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="schedule-container">
+        <a href="01_index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+
+        <div class="schedule-header">
+            <h1><i class="fa-solid fa-calendar"></i> Class Schedule</h1>
+            <p>View and manage your upcoming classes</p>
+        </div>
+
+        <div class="calendar-wrapper">
+            <div class="calendar-card">
+                <div class="calendar-title">
+                    <span>April 2026</span>
+                    <div class="calendar-nav">
+                        <button onclick="prevMonth()"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button onclick="nextMonth()"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                    <!-- Generated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="schedule-list">
+                <div class="schedule-list-title">Today's Classes</div>
+                <div id="todaySchedule">
+                    <div class="schedule-item stagger-item">
+                        <div class="schedule-time"><i class="fa-solid fa-clock"></i> 10:00 AM - 11:30 AM</div>
+                        <div class="schedule-class">Vedic Classes - Introduction Session</div>
+                        <div class="schedule-details">
+                            <span class="schedule-detail-item"><i class="fa-solid fa-user-tie"></i> Guru Ashok</span>
+                            <span class="schedule-detail-item"><i class="fa-solid fa-video"></i> Online</span>
+                            <span class="schedule-detail-item"><i class="fa-solid fa-users"></i> 24 students</span>
+                        </div>
+                        <button class="schedule-btn">Join Class</button>
+                    </div>
+
+                    <div class="schedule-item stagger-item">
+                        <div class="schedule-time"><i class="fa-solid fa-clock"></i> 2:00 PM - 3:30 PM</div>
+                        <div class="schedule-class">Excel Coaching - Engineering Fundamentals</div>
+                        <div class="schedule-details">
+                            <span class="schedule-detail-item"><i class="fa-solid fa-user-tie"></i> Dr. Sharma</span>
+                            <span class="schedule-detail-item"><i class="fa-solid fa-map-pin"></i> Mumbai</span>
+                            <span class="schedule-detail-item"><i class="fa-solid fa-users"></i> 12 students</span>
+                        </div>
+                        <button class="schedule-btn">View Details</button>
+                    </div>
+
+                    <div class="schedule-item stagger-item">
+                        <div class="schedule-time"><i class="fa-solid fa-clock"></i> 4:00 PM - 5:00 PM</div>
+                        <div class="schedule-class">Scholars Academy - CBSE Board Prep</div>
+                        <div class="schedule-details">
+                            <span class="schedule-detail-item"><i class="fa-solid fa-user-tie"></i> Ms. Gupta</span>
+                            <span class="schedule-detail-item"><i class="fa-solid fa-video"></i> Hybrid</span>
+                            <span class="schedule-detail-item"><i class="fa-solid fa-users"></i> 18 students</span>
+                        </div>
+                        <button class="schedule-btn">Mark Attendance</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="schedule-list">
+            <div class="schedule-list-title">Upcoming Classes (Next 7 Days)</div>
+            <div id="upcomingSchedule">
+                <div class="schedule-item stagger-item">
+                    <div class="schedule-time"><i class="fa-solid fa-calendar"></i> Thursday, Apr 19 • 10:00 AM</div>
+                    <div class="schedule-class">Concept Clear Tutors - Mathematics Session</div>
+                    <div class="schedule-details">
+                        <span class="schedule-detail-item"><i class="fa-solid fa-user-tie"></i> Rahul Kumar</span>
+                        <span class="schedule-detail-item"><i class="fa-solid fa-map-pin"></i> Bangalore</span>
+                    </div>
+                    <button class="schedule-btn">Add to Calendar</button>
+                </div>
+
+                <div class="schedule-item stagger-item">
+                    <div class="schedule-time"><i class="fa-solid fa-calendar"></i> Friday, Apr 20 • 3:00 PM</div>
+                    <div class="schedule-class">Vedic Classes - Advanced Topics</div>
+                    <div class="schedule-details">
+                        <span class="schedule-detail-item"><i class="fa-solid fa-user-tie"></i> Guru Ashok</span>
+                        <span class="schedule-detail-item"><i class="fa-solid fa-video"></i> Online</span>
+                    </div>
+                    <button class="schedule-btn">Remind Me</button>
+                </div>
+
+                <div class="schedule-item stagger-item">
+                    <div class="schedule-time"><i class="fa-solid fa-calendar"></i> Saturday, Apr 21 • 9:00 AM</div>
+                    <div class="schedule-class">Excel Coaching - Mock Exam</div>
+                    <div class="schedule-details">
+                        <span class="schedule-detail-item"><i class="fa-solid fa-user-tie"></i> Dr. Sharma</span>
+                        <span class="schedule-detail-item"><i class="fa-solid fa-map-pin"></i> Mumbai</span>
+                    </div>
+                    <button class="schedule-btn">Practice Test</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/animations.css"></script>
+    <script>
+        let currentMonth = 3; // April
+        let currentYear = 2026;
+
+        function generateCalendar(month, year) {
+            const calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+
+            // Day headers
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                dayHeader.textContent = day;
+                calendar.appendChild(dayHeader);
+            });
+
+            // Get first day of month
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+            // Previous month days
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = daysInPrevMonth - i;
+                calendar.appendChild(day);
+            }
+
+            // Current month days
+            for (let i = 1; i <= daysInMonth; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day';
+                day.textContent = i;
+                
+                // Highlight today
+                const today = new Date();
+                if (i === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                    day.classList.add('active');
+                }
+                
+                // Add class indicator for specific days
+                if ([10, 15, 18, 20, 22, 25].includes(i)) {
+                    day.classList.add('has-class');
+                }
+                
+                day.addEventListener('click', () => selectDay(i));
+                calendar.appendChild(day);
+            }
+
+            // Next month days
+            const totalCells = calendar.children.length - 7; // Exclude day headers
+            const remainingCells = 42 - totalCells;
+            for (let i = 1; i <= remainingCells; i++) {
+                const day = document.createElement('div');
+                day.className = 'calendar-day other-month';
+                day.textContent = i;
+                calendar.appendChild(day);
+            }
+        }
+
+        function prevMonth() {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generateCalendar(currentMonth, currentYear);
+        }
+
+        function nextMonth() {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            generateCalendar(currentMonth, currentYear);
+        }
+
+        function selectDay(day) {
+            console.log(`Selected: ${day}/${currentMonth + 1}/${currentYear}`);
+            // Could load specific day's schedule here
+        }
+
+        // Initialize calendar
+        generateCalendar(currentMonth, currentYear);
+    </script>
+</body>
+</html>

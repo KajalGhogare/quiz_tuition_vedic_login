@@ -1,0 +1,55 @@
+﻿<!-- 04_admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | TutorFind</title>
+    <link rel="stylesheet" href="../static/02_style.css">
+    <style>
+      body { background: #f7f8fc; }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+      th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+      th { background: #f4f4f4; }
+      .admin-container { max-width: 960px; margin: 40px auto; background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+      .admin-header { margin-bottom: 20px; }
+      .admin-header h1 { margin: 0; color: #6c63ff; }
+      .admin-actions { margin-bottom: 20px; }
+      .admin-actions a { color: #6c63ff; text-decoration: none; margin-right: 20px; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Admin Panel</h1>
+            <p>Use the demo admin panel to view sample centre and student details.</p>
+        </div>
+        <div class="admin-actions">
+            <a href="03_login.html">Logout</a>
+            <a href="01_index.html">Home</a>
+        </div>
+
+        <h2>Centres</h2>
+        <table>
+          <tr><th>ID</th><th>Name</th><th>Location</th><th>Published</th></tr>
+          <tr><td>1</td><td>Vedic Classes</td><td>City Center</td><td>Yes</td></tr>
+          <tr><td>2</td><td>Excel Coaching</td><td>North Area</td><td>No</td></tr>
+        </table>
+
+        <h2>Students</h2>
+        <table>
+          <tr><th>ID</th><th>Name</th><th>DOB</th><th>Centre</th><th>Email</th></tr>
+          <tr><td>101</td><td>Ashwin Sharma</td><td>2009-07-12</td><td>Vedic Classes</td><td>student@example.com</td></tr>
+          <tr><td>102</td><td>Meena Patel</td><td>2010-01-18</td><td>Vedic Classes</td><td>meena@example.com</td></tr>
+        </table>
+
+        <h2>Users</h2>
+        <table>
+          <tr><th>ID</th><th>Email</th><th>Role</th></tr>
+          <tr><td>1</td><td>student@example.com</td><td>Student</td></tr>
+          <tr><td>2</td><td>centre@example.com</td><td>Centre</td></tr>
+          <tr><td>3</td><td>admin@example.com</td><td>Admin</td></tr>
+        </table>
+    </div>
+</body>
+</html>

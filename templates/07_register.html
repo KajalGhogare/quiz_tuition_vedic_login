@@ -1,0 +1,82 @@
+﻿<!-- 07_register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | TutorFind</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/02_style.css">
+</head>
+<body style="background: linear-gradient(135deg, #007BFF, #5C9EFF);">
+    <div class="register-container">
+        <h2 class="title">Create Account</h2>
+        <p class="subtitle">Join as a student or centre owner in the demo.</p>
+        <form onsubmit="return handleRegister(event)">
+            <div class="input-group">
+                <label>Account Type</label>
+                <select name="role" id="role-select" onchange="toggleRoleFields()">
+                    <option value="student">Student</option>
+                    <option value="centre">Centre Owner</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="reg-email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" placeholder="Create password" required>
+                <span class="toggle-password" onclick="toggleRegPass()">👁️</span>
+            </div>
+            <div id="student-fields">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" id="first-name" required>
+                </div>
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" id="last-name" required>
+                </div>
+            </div>
+            <div id="centre-fields" style="display:none;">
+                <div class="input-group">
+                    <label>Centre Name</label>
+                    <input type="text" id="centre-name">
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" id="centre-location">
+                </div>
+            </div>
+            <button type="submit" class="register-btn">Register</button>
+            <p id="registerMessage" class="login-error"></p>
+            <div class="extra-links">
+                <a href="03_login.html">Back to Login</a>
+            </div>
+        </form>
+    </div>
+    <script>
+        function toggleRoleFields(){
+            var role = document.getElementById('role-select').value;
+            var studentFields = document.getElementById('student-fields');
+            var centreFields = document.getElementById('centre-fields');
+            if(role === 'student'){
+                studentFields.style.display = 'block';
+                centreFields.style.display = 'none';
+            } else {
+                studentFields.style.display = 'none';
+                centreFields.style.display = 'block';
+            }
+        }
+        function handleRegister(event) {
+            event.preventDefault();
+            document.getElementById('registerMessage').textContent = 'Registration is not active in this demo. Please use the demo login accounts.';
+            return false;
+        }
+        toggleRoleFields();
+    </script>
+    <script src="../static/08_script.js"></script>
+</body>
+</html>
